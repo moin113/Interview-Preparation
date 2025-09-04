@@ -1,0 +1,143 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>Welcome back, {{user?.name}}!</h1>
+      <p class="subtitle">Ready to ace your next interview?</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="startNewInterview()" [disabled]="!canStartInterview">
+        <mat-icon>play_arrow</mat-icon>
+        Start Mock Interview
+      </button>
+      <button mat-stroked-button (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Subscription Status -->
+  <mat-card class="subscription-card" [ngClass]="{'limit-reached': !canStartInterview}">
+    <mat-card-content>
+      <div class="subscription-info">
+        <div class="plan-info">
+          <h3>{{user?.subscriptionLevel === 1 ? 'Pro Plan' : 'Free Plan'}}</h3>
+          <p *ngIf="user?.subscriptionLevel === 0">{{dashboardData?.remainingThisMonth}} of 10 interviews remaining this month</p>
+          <p *ngIf="user?.subscriptionLevel === 1">Unlimited interviews</p>
+        </div>
+        <div class="upgrade-section" *ngIf="user?.subscriptionLevel === 0">
+          <button mat-raised-button color="accent" (click)="showUpgradeDialog()"
+                  [class.pulse]="!canStartInterview">
+            <mat-icon>star</mat-icon>
+            Upgrade to Pro
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar for Free Users -->
+      <div *ngIf="user?.subscriptionLevel === 0" class="usage-progress">
+        <mat-progress-bar mode="determinate" [value]="usagePercentage"
+                         [color]="usagePercentage > 80 ? 'warn' : 'primary'">
+        </mat-progress-bar>
+        <span class="usage-text">{{dashboardData?.thisMonthCount || 0}}/10 interviews used</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">quiz</mat-icon>
+          <div class="stat-info">
+            <h3>{{dashboardData?.totalInterviews || 0}}</h3>
+            <p>Total Interviews</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">trending_up</mat-icon>
+          <div class="stat-info">
+            <h3>{{dashboardData?.averageScore || 0 | number:'1.1-1'}}</h3>
+            <p>Average Score</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">calendar_today</mat-icon>
+          <div class="stat-info">
+            <h3>{{dashboardData?.thisMonthCount || 0}}</h3>
+            <p>This Month</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Recent Interviews -->
+  <mat-card class="recent-interviews">
+    <mat-card-header>
+      <mat-card-title>Recent Interviews</mat-card-title>
+      <mat-card-subtitle>Your latest interview sessions</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="!hasRecentSessions()" class="no-interviews">
+        <mat-icon>assignment</mat-icon>
+        <p>No interviews yet. Start your first mock interview!</p>
+        <button mat-raised-button color="primary" (click)="startNewInterview()" [disabled]="!canStartInterview">
+          Get Started
+        </button>
+      </div>
+
+      <div *ngIf="hasRecentSessions()" class="interviews-list">
+        <div *ngFor="let session of getRecentSessions()" class="interview-item">
+          <div class="interview-info">
+            <h4>Interview Session</h4>
+            <p>{{session.createdAt | date:'medium'}}</p>
+          </div>
+          <div class="interview-score" [ngClass]="getScoreClass(session.overallScore)">
+            <span class="score">{{session.overallScore || 0 | number:'1.1-1'}}/10</span>
+          </div>
+          <button mat-icon-button (click)="viewReport(session.id)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="quick-actions">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="actions-grid">
+        <button mat-stroked-button class="action-button" (click)="uploadResume()">
+          <mat-icon>upload_file</mat-icon>
+          Upload Resume
+        </button>
+        <button mat-stroked-button class="action-button" (click)="viewHistory()">
+          <mat-icon>history</mat-icon>
+          View History
+        </button>
+        <button mat-stroked-button class="action-button" (click)="generateQuestions()">
+          <mat-icon>help_outline</mat-icon>
+          Practice Questions
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+

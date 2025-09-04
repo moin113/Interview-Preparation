@@ -1,0 +1,135 @@
+<footer class="app-footer">
+  <div class="footer-container">
+    <!-- Main Footer Content -->
+    <div class="footer-content">
+      <!-- Brand Section -->
+      <div class="footer-section brand-section">
+        <div class="brand-logo">
+          <mat-icon>psychology</mat-icon>
+          <h3>InterviewAI</h3>
+        </div>
+        <p class="brand-description">
+          AI-powered interview preparation platform helping you ace your next job interview with personalized questions and real-time feedback.
+        </p>
+        <div class="social-links">
+          <button mat-icon-button (click)="openExternalLink('https://twitter.com')" aria-label="Twitter">
+            <mat-icon>link</mat-icon>
+          </button>
+          <button mat-icon-button (click)="openExternalLink('https://linkedin.com')" aria-label="LinkedIn">
+            <mat-icon>link</mat-icon>
+          </button>
+          <button mat-icon-button (click)="openExternalLink('https://github.com')" aria-label="GitHub">
+            <mat-icon>link</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li>
+            <button mat-button (click)="navigateToDashboard()">
+              <mat-icon>dashboard</mat-icon>
+              Dashboard
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateToResume()">
+              <mat-icon>upload_file</mat-icon>
+              Upload Resume
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateToPractice()">
+              <mat-icon>quiz</mat-icon>
+              Practice Questions
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="navigateToUpgrade()">
+              <mat-icon>star</mat-icon>
+              Upgrade to Pro
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Features -->
+      <div class="footer-section">
+        <h4>Features</h4>
+        <ul class="footer-links">
+          <li>
+            <span>
+              <mat-icon>psychology</mat-icon>
+              AI Question Generation
+            </span>
+          </li>
+          <li>
+            <span>
+              <mat-icon>chat</mat-icon>
+              Mock Interviews
+            </span>
+          </li>
+          <li>
+            <span>
+              <mat-icon>analytics</mat-icon>
+              Performance Reports
+            </span>
+          </li>
+          <li>
+            <span>
+              <mat-icon>trending_up</mat-icon>
+              Progress Tracking
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li>
+            <button mat-button (click)="openExternalLink('mailto:support@interviewai.com')">
+              <mat-icon>email</mat-icon>
+              Contact Support
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="openExternalLink('#')">
+              <mat-icon>help</mat-icon>
+              Help Center
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="openExternalLink('#')">
+              <mat-icon>description</mat-icon>
+              Documentation
+            </button>
+          </li>
+          <li>
+            <button mat-button (click)="openExternalLink('#')">
+              <mat-icon>bug_report</mat-icon>
+              Report Issue
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="copyright">
+          <p>&copy; {{currentYear}} InterviewAI. All rights reserved.</p>
+        </div>
+        <div class="footer-bottom-links">
+          <button mat-button (click)="openExternalLink('#')">Privacy Policy</button>
+          <button mat-button (click)="openExternalLink('#')">Terms of Service</button>
+          <button mat-button (click)="openExternalLink('#')">Cookie Policy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,204 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: white;
+}
+
+.login-header-image {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.login-form {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  // Ensure all form fields are properly aligned
+  mat-form-field {
+    width: 100%;
+
+    input {
+      text-align: left !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.name-row {
+  display: flex;
+  gap: 16px;
+
+  .half-width {
+    flex: 1;
+  }
+}
+
+.login-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 16px;
+  border-radius: 8px;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f44336;
+  background: #ffebee;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4caf50;
+  background: #e8f5e8;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+mat-card-title {
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+mat-card-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+mat-tab-group {
+  margin-top: 20px;
+}
+
+.mat-mdc-tab-labels {
+  justify-content: center;
+}
+
+// Fix for input field alignment and padding issues
+mat-form-field {
+  width: 100%;
+
+  .mat-mdc-text-field-wrapper {
+    .mat-mdc-form-field-flex {
+      .mat-mdc-form-field-infix {
+        input {
+          text-align: left !important;
+          padding-left: 12px !important;
+          padding-right: 12px !important;
+          box-sizing: border-box !important;
+        }
+      }
+    }
+  }
+
+  // Ensure proper input styling
+  input {
+    text-align: left !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  // Fix for password fields specifically
+  input[type="password"] {
+    text-align: left !important;
+    padding-left: 12px !important;
+    padding-right: 40px !important; // Extra space for eye icon
+  }
+}
+
+// Global input field fixes
+.mat-mdc-form-field-infix input {
+  text-align: left !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+// Fix for Material Design input wrapper
+.mat-mdc-form-field-infix {
+  width: 100% !important;
+
+  input {
+    text-align: left !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .login-container {
+    padding: 10px;
+  }
+
+  .login-card {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .name-row {
+    flex-direction: column;
+    gap: 16px;
+
+    .half-width {
+      width: 100%;
+    }
+  }
+}
+
+.success-hint {
+  color: #4caf50 !important;
+  font-size: 0.8rem;
+}

@@ -1,0 +1,227 @@
+<div class="job-description-container">
+  <!-- Header -->
+  <div class="job-description-header">
+    <div class="header-content">
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-text">
+        <h1>Job Description</h1>
+        <p class="subtitle">Add job details to generate targeted interview questions</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Selection -->
+  <mat-card class="resume-selection" *ngIf="userResumes.length > 0">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>description</mat-icon>
+        Select Resume
+      </mat-card-title>
+      <mat-card-subtitle>
+        Choose which resume to use for generating personalized questions
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Resume</mat-label>
+        <mat-select formControlName="resumeId" (selectionChange)="onResumeChange($event.value)">
+          <mat-option *ngFor="let resume of userResumes" [value]="resume.id">
+            {{resume.originalFileName}} ({{resume.uploadedAt | date:'short'}})
+          </mat-option>
+        </mat-select>
+        <mat-icon matSuffix>folder</mat-icon>
+      </mat-form-field>
+      
+      <div class="resume-preview" *ngIf="selectedResume">
+        <h4>Skills from Resume:</h4>
+        <div class="skills-chips">
+          <mat-chip-set>
+            <mat-chip *ngFor="let skill of selectedResume.skills.slice(0, 8)">{{skill}}</mat-chip>
+            <mat-chip *ngIf="selectedResume.skills.length > 8" class="more-chip">
+              +{{selectedResume.skills.length - 8}} more
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- No Resume State -->
+  <mat-card class="no-resume" *ngIf="userResumes.length === 0">
+    <mat-card-content>
+      <mat-icon class="warning-icon">warning</mat-icon>
+      <h3>No Resume Found</h3>
+      <p>You need to upload a resume first to generate personalized questions.</p>
+      <button mat-raised-button color="primary" (click)="uploadResume()">
+        <mat-icon>cloud_upload</mat-icon>
+        Upload Resume
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Job Description Form -->
+  <mat-card class="job-form" *ngIf="userResumes.length > 0">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>work</mat-icon>
+        Job Details
+      </mat-card-title>
+      <mat-card-subtitle>
+        Provide job information for targeted question generation
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Preview Mode -->
+      <div *ngIf="!isFormExpanded" class="job-form-preview">
+        <div class="preview-content">
+          <mat-icon class="preview-icon">description</mat-icon>
+          <div class="preview-text">
+            <h3>Add Job Description</h3>
+            <p>Click to add job details and generate targeted interview questions</p>
+          </div>
+        </div>
+        <button mat-raised-button color="primary" (click)="expandForm()" class="expand-button">
+          <mat-icon>add</mat-icon>
+          Add Job Details
+        </button>
+      </div>
+
+      <!-- Full Form -->
+      <form [formGroup]="jobDescriptionForm" class="job-form-content" *ngIf="isFormExpanded">
+        <!-- Basic Job Info -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Job Title</mat-label>
+            <input matInput formControlName="jobTitle" placeholder="e.g. Senior Software Engineer">
+            <mat-icon matSuffix>work</mat-icon>
+            <mat-error *ngIf="jobDescriptionForm.get('jobTitle')?.touched && jobDescriptionForm.get('jobTitle')?.errors">
+              {{getErrorMessage('jobTitle')}}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Company</mat-label>
+            <input matInput formControlName="company" placeholder="e.g. Google, Microsoft">
+            <mat-icon matSuffix>business</mat-icon>
+            <mat-error *ngIf="jobDescriptionForm.get('company')?.touched && jobDescriptionForm.get('company')?.errors">
+              {{getErrorMessage('company')}}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Industry</mat-label>
+            <mat-select formControlName="industry">
+              <mat-option *ngFor="let industry of industries" [value]="industry">
+                {{industry}}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>category</mat-icon>
+            <mat-error *ngIf="jobDescriptionForm.get('industry')?.touched && jobDescriptionForm.get('industry')?.errors">
+              {{getErrorMessage('industry')}}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Experience Level</mat-label>
+            <mat-select formControlName="jobLevel">
+              <mat-option *ngFor="let level of jobLevels" [value]="level.value">
+                {{level.label}}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>trending_up</mat-icon>
+            <mat-error *ngIf="jobDescriptionForm.get('jobLevel')?.touched && jobDescriptionForm.get('jobLevel')?.errors">
+              {{getErrorMessage('jobLevel')}}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Job Description -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Job Description</mat-label>
+          <textarea 
+            matInput 
+            formControlName="jobDescription" 
+            rows="8"
+            placeholder="Paste the full job description here. Include responsibilities, requirements, and qualifications...">
+          </textarea>
+          <mat-hint align="end">{{getCharacterCount()}}/100 minimum characters</mat-hint>
+          <mat-error *ngIf="jobDescriptionForm.get('jobDescription')?.touched && jobDescriptionForm.get('jobDescription')?.errors">
+            {{getErrorMessage('jobDescription')}}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Additional Skills -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Additional Key Skills (Optional)</mat-label>
+          <input 
+            matInput 
+            formControlName="keySkills" 
+            placeholder="e.g. React, Node.js, AWS, Docker (comma-separated)">
+          <mat-icon matSuffix>code</mat-icon>
+          <mat-hint>Add any specific skills not mentioned in your resume</mat-hint>
+        </mat-form-field>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="generateQuestions()"
+            [disabled]="!isFormValid() || isGenerating"
+            class="generate-button">
+            <mat-icon *ngIf="!isGenerating">psychology</mat-icon>
+            <mat-icon *ngIf="isGenerating" class="spinning">hourglass_empty</mat-icon>
+            {{isGenerating ? 'Generating Questions...' : 'Generate Interview Questions'}}
+          </button>
+
+          <button mat-stroked-button (click)="collapseForm()" [disabled]="isGenerating">
+            <mat-icon>expand_less</mat-icon>
+            Collapse
+          </button>
+
+          <button mat-stroked-button (click)="goBack()" [disabled]="isGenerating">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Tips Card -->
+  <mat-card class="tips-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>lightbulb</mat-icon>
+        Tips for Better Questions
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <ul class="tips-list">
+        <li>
+          <mat-icon>check_circle</mat-icon>
+          <span>Include the complete job description for more accurate questions</span>
+        </li>
+        <li>
+          <mat-icon>check_circle</mat-icon>
+          <span>Specify the experience level to get appropriately challenging questions</span>
+        </li>
+        <li>
+          <mat-icon>check_circle</mat-icon>
+          <span>Add any specific technologies or skills mentioned in the job posting</span>
+        </li>
+        <li>
+          <mat-icon>check_circle</mat-icon>
+          <span>Make sure your resume is up-to-date for the best personalization</span>
+        </li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+</div>

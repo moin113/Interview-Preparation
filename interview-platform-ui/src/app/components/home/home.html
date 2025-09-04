@@ -1,0 +1,278 @@
+<!-- Navigation Header -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <mat-icon class="brand-icon">psychology</mat-icon>
+      <span class="brand-text">InterviewAI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#about" class="nav-link">About</a>
+      <button mat-button (click)="goToLogin()" class="login-btn">Login</button>
+      <button mat-raised-button color="primary" (click)="startFreeTrial()" class="cta-btn">
+        Start Free Trial
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Ace Your Next Interview with
+        <span class="highlight">AI-Powered</span> Practice
+      </h1>
+      <p class="hero-subtitle">
+        Get personalized mock interviews, instant AI feedback, and detailed performance reports.
+        Join thousands of professionals who've landed their dream jobs.
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" class="hero-cta" (click)="startFreeTrial()">
+          <mat-icon>play_arrow</mat-icon>
+          Start Free Trial - 10 Interviews
+        </button>
+        <button mat-stroked-button class="hero-demo" (click)="watchDemo()">
+          <mat-icon>play_circle</mat-icon>
+          Watch Demo
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>50K+</h3>
+          <p>Interviews Conducted</p>
+        </div>
+        <div class="stat">
+          <h3>95%</h3>
+          <p>Success Rate</p>
+        </div>
+        <div class="stat">
+          <h3>4.9★</h3>
+          <p>User Rating</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="mockup-container">
+        <mat-icon class="mockup-icon">chat</mat-icon>
+        <div class="chat-preview">
+          <div class="chat-message ai">
+            <mat-icon>smart_toy</mat-icon>
+            <span>Tell me about your experience with React...</span>
+          </div>
+          <div class="chat-message user">
+            <mat-icon>person</mat-icon>
+            <span>I've been working with React for 3 years...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose InterviewAI?</h2>
+      <p>Everything you need to prepare for your dream job interview</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>upload_file</mat-icon>
+        </div>
+        <h3>Smart Resume Analysis</h3>
+        <p>Upload your resume and our AI instantly extracts your skills, experience, and generates personalized questions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>psychology</mat-icon>
+        </div>
+        <h3>AI-Powered Questions</h3>
+        <p>Get industry-specific questions tailored to your background using advanced OpenAI technology.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>chat</mat-icon>
+        </div>
+        <h3>Real-Time Mock Interviews</h3>
+        <p>Practice with our AI interviewer in real-time chat sessions that simulate actual interview conditions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>analytics</mat-icon>
+        </div>
+        <h3>Detailed Feedback Reports</h3>
+        <p>Receive comprehensive analysis of your answers with scoring, strengths, and improvement areas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <h3>Progress Tracking</h3>
+        <p>Monitor your improvement over time with detailed analytics and performance metrics.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>security</mat-icon>
+        </div>
+        <h3>Secure & Private</h3>
+        <p>Your data is encrypted and secure. We never share your information with third parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Get started in just 3 simple steps</p>
+    </div>
+
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Upload Your Resume</h3>
+          <p>Upload your PDF or DOCX resume and our AI will analyze your skills and experience.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Start Mock Interview</h3>
+          <p>Begin your personalized mock interview with AI-generated questions tailored to your profile.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Get Detailed Feedback</h3>
+          <p>Receive comprehensive reports with scoring, feedback, and actionable improvement suggestions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Choose the plan that fits your interview preparation needs</p>
+    </div>
+
+    <div class="pricing-cards">
+      <mat-card class="pricing-card">
+        <mat-card-content>
+          <h3>Free</h3>
+          <div class="price">
+            <span class="amount">$0</span>
+            <span class="period">/month</span>
+          </div>
+          <ul class="features-list">
+            <li><mat-icon>check</mat-icon> 10 mock interviews/month</li>
+            <li><mat-icon>check</mat-icon> Basic AI feedback</li>
+            <li><mat-icon>check</mat-icon> Resume upload & parsing</li>
+            <li><mat-icon>check</mat-icon> Standard questions</li>
+          </ul>
+          <button mat-raised-button color="primary" (click)="startFreeTrial()">
+            Get Started Free
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="pricing-card pro-card">
+        <div class="popular-badge">Most Popular</div>
+        <mat-card-content>
+          <h3>Pro</h3>
+          <div class="price">
+            <span class="amount">$19</span>
+            <span class="period">/month</span>
+          </div>
+          <ul class="features-list">
+            <li><mat-icon>check</mat-icon> Unlimited interviews</li>
+            <li><mat-icon>check</mat-icon> Advanced AI evaluation</li>
+            <li><mat-icon>check</mat-icon> Progress tracking</li>
+            <li><mat-icon>check</mat-icon> Industry-specific questions</li>
+            <li><mat-icon>check</mat-icon> Audio analysis</li>
+            <li><mat-icon>check</mat-icon> Priority support</li>
+          </ul>
+          <button mat-raised-button color="accent" (click)="upgradeToPro()">
+            Upgrade to Pro
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to Land Your Dream Job?</h2>
+      <p>Join thousands of professionals who've successfully prepared for interviews with InterviewAI</p>
+      <button mat-raised-button color="primary" class="cta-button" (click)="startFreeTrial()">
+        <mat-icon>rocket_launch</mat-icon>
+        Start Your Free Trial Today
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="brand">
+          <mat-icon class="brand-icon">psychology</mat-icon>
+          <span class="brand-text">InterviewAI</span>
+        </div>
+        <p>Empowering professionals to ace their interviews with AI-powered preparation.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#" (click)="goToLogin()">Login</a>
+        </div>
+
+        <div class="link-group">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Documentation</a>
+        </div>
+
+        <div class="link-group">
+          <h4>Company</h4>
+          <a href="#about">About Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 InterviewAI. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

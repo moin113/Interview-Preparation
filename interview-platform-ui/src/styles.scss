@@ -1,0 +1,125 @@
+
+/* Global Bluish Theme for InterviewAI Platform */
+
+// Global styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #ffffff;
+}
+
+// Custom CSS variables for consistent theming
+:root {
+  --primary-blue: #2563eb;
+  --secondary-blue: #3b82f6;
+  --light-blue: #dbeafe;
+  --dark-blue: #1e40af;
+  --accent-blue: #0ea5e9;
+  --gradient-blue: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --background-light: #f8fafc;
+}
+
+// Material Design overrides for bluish theme
+.mat-mdc-raised-button.mat-primary {
+  background: var(--gradient-blue) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4) !important;
+    transform: translateY(-1px);
+  }
+}
+
+.mat-mdc-raised-button.mat-accent {
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3) !important;
+}
+
+.mat-mdc-button.mat-primary {
+  color: var(--primary-blue) !important;
+}
+
+.mat-mdc-stroked-button {
+  border-color: var(--primary-blue) !important;
+  color: var(--primary-blue) !important;
+
+  &:hover {
+    background: rgba(37, 99, 235, 0.05) !important;
+  }
+}
+
+// Form field theming
+.mat-mdc-form-field.mat-focused .mat-mdc-select-arrow,
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-focus-overlay {
+  color: var(--primary-blue) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--primary-blue) !important;
+}
+
+// Progress bar theming
+.mat-mdc-progress-bar .mdc-linear-progress__bar-inner {
+  border-color: var(--primary-blue) !important;
+}
+
+// Card theming
+.mat-mdc-card {
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+// Smooth transitions
+* {
+  transition: all 0.3s ease;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-blue);
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Snackbar styles */
+.success-snackbar {
+  --mdc-snackbar-container-color: #4caf50 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.info-snackbar {
+  --mdc-snackbar-container-color: #2196f3 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}

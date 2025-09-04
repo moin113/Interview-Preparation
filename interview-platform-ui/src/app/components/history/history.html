@@ -1,0 +1,131 @@
+<div class="history-container">
+  <!-- Header -->
+  <div class="history-header">
+    <div class="header-content">
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-text">
+        <h1>Interview History</h1>
+        <p class="subtitle">Review your past mock interview sessions and track your progress</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Overview -->
+  <div class="stats-overview" *ngIf="hasInterviews()">
+    <mat-card class="stats-card">
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <mat-icon class="stat-icon">quiz</mat-icon>
+            <div class="stat-info">
+              <h3>{{interviewSessions.length}}</h3>
+              <p>Total Interviews</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon class="stat-icon">check_circle</mat-icon>
+            <div class="stat-info">
+              <h3>{{getCompletedInterviews().length}}</h3>
+              <p>Completed</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon class="stat-icon">trending_up</mat-icon>
+            <div class="stat-info">
+              <h3>{{getAverageScore() | number:'1.1-1'}}</h3>
+              <p>Average Score</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon class="stat-icon">schedule</mat-icon>
+            <div class="stat-info">
+              <h3>{{getInProgressInterviews().length}}</h3>
+              <p>In Progress</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Interview Sessions List -->
+  <div class="sessions-section" *ngIf="!isLoading">
+    <mat-card class="sessions-card" *ngIf="hasInterviews()">
+      <mat-card-header>
+        <mat-card-title>Your Interview Sessions</mat-card-title>
+        <mat-card-subtitle>{{interviewSessions.length}} session(s) found</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="session-item" *ngFor="let session of interviewSessions">
+          <div class="session-info">
+            <div class="session-header">
+              <h4>Mock Interview Session</h4>
+              <div class="session-status" [ngClass]="getStatusClass(session.status)">
+                <mat-icon>{{session.status.toLowerCase() === 'completed' ? 'check_circle' : 'schedule'}}</mat-icon>
+                <span>{{session.status}}</span>
+              </div>
+            </div>
+            <p class="session-date">
+              <mat-icon>event</mat-icon>
+              Started: {{session.createdAt | date:'medium'}}
+            </p>
+            <p class="session-completion" *ngIf="session.completedAt">
+              <mat-icon>done</mat-icon>
+              Completed: {{session.completedAt | date:'medium'}}
+            </p>
+          </div>
+
+          <div class="session-score" *ngIf="session.overallScore">
+            <div class="score-display" [ngClass]="getScoreClass(session.overallScore)">
+              <span class="score-value">{{session.overallScore | number:'1.1-1'}}</span>
+              <span class="score-max">/10</span>
+            </div>
+            <p class="score-label">Overall Score</p>
+          </div>
+
+          <div class="session-actions">
+            <button mat-raised-button 
+                    color="primary" 
+                    (click)="viewReport(session.id)"
+                    *ngIf="session.status.toLowerCase() === 'completed'">
+              <mat-icon>visibility</mat-icon>
+              View Report
+            </button>
+            <button mat-stroked-button (click)="retakeInterview(session)">
+              <mat-icon>refresh</mat-icon>
+              Retake Interview
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Empty State -->
+    <mat-card class="empty-state" *ngIf="!hasInterviews()">
+      <mat-card-content>
+        <mat-icon class="empty-icon">history</mat-icon>
+        <h3>No Interview History</h3>
+        <p>You haven't taken any mock interviews yet. Start your first interview to see your progress here.</p>
+        <button mat-raised-button color="primary" (click)="startNewInterview()">
+          <mat-icon>play_arrow</mat-icon>
+          Start Your First Interview
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-section" *ngIf="isLoading">
+    <mat-card class="loading-card">
+      <mat-card-content>
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <p>Loading your interview history...</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<!-- Footer -->
+<app-footer></app-footer>

@@ -1,0 +1,153 @@
+<div class="resume-container">
+  <!-- Header -->
+  <div class="resume-header">
+    <div class="header-content">
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-text">
+        <h1>{{isInterviewFlow ? 'Select Resume for Interview' : 'Resume Management'}}</h1>
+        <p class="subtitle">{{isInterviewFlow ? 'Choose a resume to generate personalized interview questions' : 'Upload and manage your resumes for personalized interview questions'}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Section -->
+  <mat-card class="upload-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>cloud_upload</mat-icon>
+        Upload New Resume
+      </mat-card-title>
+      <mat-card-subtitle>
+        Supported formats: PDF, DOCX (Max size: 10MB)
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="upload-area" [class.has-file]="selectedFile">
+        <input 
+          type="file" 
+          id="fileInput" 
+          (change)="onFileSelected($event)" 
+          accept=".pdf,.docx"
+          style="display: none;">
+        
+        <div class="upload-content" *ngIf="!selectedFile && !isUploading">
+          <mat-icon class="upload-icon">cloud_upload</mat-icon>
+          <h3>Choose a file or drag it here</h3>
+          <p>PDF or DOCX files only, up to 10MB</p>
+          <button mat-raised-button color="primary" (click)="triggerFileInput()">
+            <mat-icon>folder_open</mat-icon>
+            Browse Files
+          </button>
+        </div>
+
+        <div class="file-selected" *ngIf="selectedFile && !isUploading">
+          <mat-icon class="file-icon">{{getFileIcon(selectedFile.name)}}</mat-icon>
+          <div class="file-info">
+            <h4>{{selectedFile.name}}</h4>
+            <p>{{formatFileSize(selectedFile.size)}}</p>
+          </div>
+          <button mat-icon-button (click)="selectedFile = null" class="remove-file">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="upload-progress" *ngIf="isUploading">
+          <mat-icon class="upload-icon">cloud_upload</mat-icon>
+          <h3>Uploading Resume...</h3>
+          <mat-progress-bar mode="determinate" [value]="uploadProgress"></mat-progress-bar>
+          <p>{{uploadProgress}}% complete</p>
+        </div>
+      </div>
+
+      <div class="upload-actions" *ngIf="selectedFile && !isUploading">
+        <button mat-raised-button color="primary" (click)="uploadResume()" [disabled]="isUploading">
+          <mat-icon>cloud_upload</mat-icon>
+          Upload Resume
+        </button>
+        <button mat-stroked-button (click)="selectedFile = null">
+          <mat-icon>cancel</mat-icon>
+          Cancel
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Existing Resumes -->
+  <mat-card class="resumes-list" *ngIf="userResumes.length > 0">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>folder</mat-icon>
+        Your Resumes
+      </mat-card-title>
+      <mat-card-subtitle>
+        {{userResumes.length}} resume(s) uploaded
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="resume-item" *ngFor="let resume of userResumes">
+        <div class="resume-icon">
+          <mat-icon>{{getFileIcon(resume.originalFileName)}}</mat-icon>
+        </div>
+        
+        <div class="resume-info">
+          <h4>{{resume.originalFileName}}</h4>
+          <p class="upload-date">Uploaded: {{resume.uploadedAt | date:'medium'}}</p>
+          <div class="resume-status">
+            <mat-icon [class]="resume.isProcessed ? 'processed' : 'processing'">
+              {{resume.isProcessed ? 'check_circle' : 'hourglass_empty'}}
+            </mat-icon>
+            <span>{{resume.isProcessed ? 'Processed' : 'Processing...'}}</span>
+          </div>
+          <div class="skills-preview" *ngIf="resume.isProcessed && resume.skills.length > 0">
+            <p><strong>Skills extracted:</strong></p>
+            <div class="skills-chips">
+              <span class="skill-chip" *ngFor="let skill of resume.skills.slice(0, 5)">{{skill}}</span>
+              <span class="skill-chip more" *ngIf="resume.skills.length > 5">+{{resume.skills.length - 5}} more</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="resume-actions">
+          <button *ngIf="isInterviewFlow && resume.isProcessed"
+                  mat-raised-button
+                  color="primary"
+                  (click)="selectResumeForInterview(resume)">
+            <mat-icon>play_arrow</mat-icon>
+            Use for Interview
+          </button>
+          <button *ngIf="!isInterviewFlow"
+                  mat-icon-button
+                  (click)="deleteResume(resume.id)"
+                  class="delete-button">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Empty State -->
+  <mat-card class="empty-state" *ngIf="userResumes.length === 0 && !isLoading">
+    <mat-card-content>
+      <mat-icon class="empty-icon">description</mat-icon>
+      <h3>No resumes uploaded yet</h3>
+      <p>Upload your first resume to get started with personalized interview questions</p>
+      <button mat-raised-button color="primary" (click)="triggerFileInput()">
+        <mat-icon>cloud_upload</mat-icon>
+        Upload Your First Resume
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading State -->
+  <mat-card class="loading-state" *ngIf="isLoading">
+    <mat-card-content>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      <p>Loading your resumes...</p>
+    </mat-card-content>
+  </mat-card>
+</div>

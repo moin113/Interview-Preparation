@@ -1,0 +1,118 @@
+<div class="upgrade-dialog">
+  <div class="dialog-header">
+    <mat-icon class="upgrade-icon">star</mat-icon>
+    <h2 mat-dialog-title>Upgrade to Pro</h2>
+    <p class="dialog-subtitle">Unlock unlimited mock interviews and advanced features</p>
+  </div>
+
+  <mat-dialog-content>
+    <!-- Current Status -->
+    <div class="current-status" *ngIf="data.currentPlan === 'Free'">
+      <div class="status-alert">
+        <mat-icon>warning</mat-icon>
+        <div>
+          <h4>Interview Limit Reached</h4>
+          <p>You've used all {{10 - (data.remainingInterviews || 0)}} free interviews this month.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan Comparison -->
+    <div class="plans-comparison">
+      <div class="plan-card current-plan">
+        <div class="plan-header">
+          <h3>Free Plan</h3>
+          <div class="price">$0<span>/month</span></div>
+        </div>
+        <div class="plan-features">
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>10 mock interviews/month</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Basic AI feedback</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Resume upload & parsing</span>
+          </div>
+          <div class="feature limited">
+            <mat-icon>close</mat-icon>
+            <span>Limited question variety</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-card pro-plan">
+        <div class="plan-header">
+          <div class="popular-badge">Most Popular</div>
+          <h3>Pro Plan</h3>
+          <div class="price">$19<span>/month</span></div>
+        </div>
+        <div class="plan-features">
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Unlimited mock interviews</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Advanced AI evaluation</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Detailed progress tracking</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Industry-specific questions</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Audio recording & analysis</span>
+          </div>
+          <div class="feature">
+            <mat-icon>check</mat-icon>
+            <span>Priority support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits Highlight -->
+    <div class="benefits-section">
+      <h4>Why upgrade to Pro?</h4>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <mat-icon>all_inclusive</mat-icon>
+          <div>
+            <h5>Unlimited Practice</h5>
+            <p>Take as many mock interviews as you need to feel confident</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <mat-icon>psychology</mat-icon>
+          <div>
+            <h5>Advanced AI Analysis</h5>
+            <p>Get deeper insights into your communication style and technical skills</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <mat-icon>trending_up</mat-icon>
+          <div>
+            <h5>Progress Tracking</h5>
+            <p>Monitor your improvement over time with detailed analytics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="onCancel()">Maybe Later</button>
+    <button mat-raised-button color="accent" (click)="onUpgrade()" class="upgrade-button">
+      <mat-icon>star</mat-icon>
+      Upgrade Now - $19/month
+    </button>
+  </mat-dialog-actions>
+</div>

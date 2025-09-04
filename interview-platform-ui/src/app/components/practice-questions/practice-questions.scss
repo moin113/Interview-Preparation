@@ -1,0 +1,374 @@
+.practice-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.practice-header {
+  margin-bottom: 30px;
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    
+    .back-button {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header-text {
+      h1 {
+        margin: 0;
+        color: #1a365d;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      
+      .subtitle {
+        margin: 4px 0 0 0;
+        color: #64748b;
+        font-size: 16px;
+      }
+    }
+  }
+  
+  .progress-section {
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      span {
+        color: #374151;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      
+      .reset-button {
+        color: #6b7280;
+        font-size: 12px;
+        min-width: auto;
+        padding: 0 8px;
+        height: 32px;
+        
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+          margin-right: 4px;
+        }
+      }
+    }
+    
+    mat-progress-bar {
+      height: 8px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.loading-card, .empty-state {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  .loading-content {
+    text-align: center;
+    padding: 40px 20px;
+    
+    mat-progress-bar {
+      margin-bottom: 20px;
+    }
+    
+    p {
+      color: #64748b;
+      margin: 0;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  
+  mat-card-content {
+    padding: 60px 40px;
+    
+    .empty-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    
+    h3 {
+      margin: 0 0 12px 0;
+      color: #1e293b;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    
+    p {
+      margin: 0 0 24px 0;
+      color: #64748b;
+      font-size: 16px;
+    }
+    
+    .empty-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+  }
+}
+
+.questions-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  
+  .tab-content {
+    padding: 24px;
+    min-height: 400px;
+  }
+  
+  .empty-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+    
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+}
+
+.question-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  
+  .question-counter {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .navigation-buttons {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.question-content {
+  .question-header {
+    margin-bottom: 20px;
+    
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      mat-chip-set {
+        display: flex;
+        gap: 8px;
+        
+        mat-chip {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+      
+      .answered-icon {
+        color: #10b981;
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+  
+  .question-text {
+    margin-bottom: 24px;
+    
+    h3 {
+      color: #1f2937;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+  
+  .question-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .answer-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    
+    h4 {
+      margin: 0 0 12px 0;
+      color: #374151;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    
+    .tips-list {
+      margin: 0;
+      padding-left: 20px;
+      
+      li {
+        color: #4b5563;
+        margin-bottom: 8px;
+        line-height: 1.5;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+.action-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  
+  .action-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    mat-card-content {
+      text-align: center;
+      padding: 30px 20px;
+      
+      mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        color: #3b82f6;
+        margin-bottom: 16px;
+      }
+      
+      h3 {
+        margin: 0 0 8px 0;
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      
+      p {
+        margin: 0 0 20px 0;
+        color: #6b7280;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      
+      button {
+        min-width: 160px;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .practice-container {
+    padding: 16px;
+  }
+  
+  .practice-header .header-content {
+    .header-text h1 {
+      font-size: 24px;
+    }
+  }
+  
+  .progress-section .progress-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .question-navigation {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .question-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+  
+  .action-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .empty-state mat-card-content {
+    padding: 40px 20px;
+    
+    .empty-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}
+
+// Custom snackbar styles
+::ng-deep {
+  .success-snackbar {
+    background: #10b981 !important;
+    color: white !important;
+  }
+  
+  .error-snackbar {
+    background: #ef4444 !important;
+    color: white !important;
+  }
+}

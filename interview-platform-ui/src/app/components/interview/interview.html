@@ -1,0 +1,241 @@
+<div class="interview-container">
+  <!-- Header -->
+  <div class="interview-header">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Mock Interview</h1>
+    <div class="connection-status" [ngClass]="connectionState.toLowerCase()">
+      <mat-icon>{{ connectionState === 'Connected' ? 'wifi' : connectionState === 'Connecting' || connectionState === 'Reconnecting' ? 'wifi_off' : 'signal_wifi_off' }}</mat-icon>
+      <span>{{ connectionState }}</span>
+    </div>
+  </div>
+
+  <!-- Pre-Interview Setup -->
+  <div class="setup-section" *ngIf="!interviewStarted">
+    <mat-card class="setup-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>assignment</mat-icon>
+          Interview Setup
+        </mat-card-title>
+        <mat-card-subtitle>Select your resume and start your mock interview</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <!-- Resume Selection -->
+        <div class="resume-selection" *ngIf="userResumes.length > 0">
+          <h3>Select Resume</h3>
+          <div class="resume-list">
+            <mat-card 
+              *ngFor="let resume of userResumes" 
+              class="resume-card"
+              [class.selected]="selectedResumeId === resume.id"
+              (click)="selectedResumeId = resume.id">
+              <mat-card-content>
+                <div class="resume-info">
+                  <mat-icon>description</mat-icon>
+                  <div class="resume-details">
+                    <h4>{{ resume.fileName }}</h4>
+                    <p>Uploaded: {{ resume.uploadedAt | date:'short' }}</p>
+                    <div class="skills-preview" *ngIf="resume.skills && resume.skills.length > 0">
+                      <div class="skills-chips">
+                        <span class="skill-chip" *ngFor="let skill of resume.skills.slice(0, 3)">
+                          {{ skill }}
+                        </span>
+                        <span class="skill-chip more-skills" *ngIf="resume.skills.length > 3">
+                          +{{ resume.skills.length - 3 }} more
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+
+        <!-- No Resumes Message -->
+        <div class="no-resumes" *ngIf="userResumes.length === 0">
+          <mat-icon>cloud_upload</mat-icon>
+          <h3>No Resumes Found</h3>
+          <p>You need to upload a resume before starting an interview.</p>
+          <button mat-raised-button color="primary" (click)="goToResume()">
+            Upload Resume
+          </button>
+        </div>
+
+        <!-- Interview Instructions -->
+        <div class="instructions" *ngIf="userResumes.length > 0">
+          <h3>Interview Instructions</h3>
+          <ul>
+            <li>Answer each question thoughtfully and completely</li>
+            <li>Take your time - there's no time limit per question</li>
+            <li>You'll receive AI-powered feedback at the end</li>
+            <li>The interview will be saved to your history</li>
+          </ul>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions *ngIf="userResumes.length > 0">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          (click)="startInterview()"
+          [disabled]="!canStartInterview()"
+          class="start-button">
+          <mat-icon>play_arrow</mat-icon>
+          {{ isLoading ? 'Starting Interview...' : 'Start Interview' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Interview Progress -->
+  <div class="progress-section" *ngIf="interviewStarted && currentQuestion">
+    <mat-card class="progress-card">
+      <mat-card-content>
+        <div class="progress-info">
+          <span class="question-counter">
+            Question {{ currentQuestion.questionNumber }} of {{ currentQuestion.totalQuestions }}
+          </span>
+          <span class="progress-percentage">{{ currentQuestion.progress | number:'1.0-0' }}%</span>
+        </div>
+        <mat-progress-bar 
+          mode="determinate" 
+          [value]="currentQuestion.progress"
+          class="progress-bar">
+        </mat-progress-bar>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Current Question -->
+  <div class="question-section" *ngIf="interviewStarted && currentQuestion">
+    <mat-card class="question-card">
+      <mat-card-header>
+        <mat-card-title>
+          <div class="question-header">
+            <mat-icon>help_outline</mat-icon>
+            <span>{{ currentQuestion.question?.type || 'Interview' }} Question</span>
+            <mat-chip-set *ngIf="currentQuestion.question?.difficulty">
+              <mat-chip
+                [class]="'difficulty-chip ' + getDifficultyColor(currentQuestion.question.difficulty)">
+                <mat-icon>{{ getDifficultyIcon(currentQuestion.question.difficulty) }}</mat-icon>
+                {{ currentQuestion.question.difficulty }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+        </mat-card-title>
+        <mat-card-subtitle>{{ currentQuestion.question?.category || 'General' }}</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="question-text">
+          <p>{{ currentQuestion.question?.text || 'Question text not available' }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Answer Section -->
+  <div class="answer-section" *ngIf="interviewStarted && currentQuestion">
+    <mat-card class="answer-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>record_voice_over</mat-icon>
+          Your Answer
+        </mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="answer-field full-width">
+          <mat-label>Type your answer here...</mat-label>
+          <textarea
+            matInput
+            [(ngModel)]="userAnswer"
+            placeholder="Provide a detailed answer to the question above"
+            rows="15"
+            class="answer-textarea"
+            [disabled]="isSubmittingAnswer"
+            #answerTextarea>
+          </textarea>
+          <mat-hint>Take your time and provide a comprehensive answer</mat-hint>
+        </mat-form-field>
+      </mat-card-content>
+
+      <mat-card-actions class="answer-actions">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="submitAnswer()"
+          [disabled]="!canSubmitAnswer()"
+          class="submit-button"
+          type="button">
+          <mat-icon>send</mat-icon>
+          {{ isSubmittingAnswer ? 'Submitting...' : 'Submit Answer' }}
+        </button>
+        <button
+          mat-stroked-button
+          color="accent"
+          (click)="clearAnswer()"
+          [disabled]="isSubmittingAnswer || !userAnswer?.trim()"
+          class="clear-button"
+          type="button">
+          <mat-icon>clear</mat-icon>
+          Clear
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-section" *ngIf="isLoading && !currentQuestion">
+    <mat-card class="loading-card">
+      <mat-card-content>
+        <div class="loading-content">
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+          <h3>Preparing Your Interview...</h3>
+          <p>Please wait while we generate personalized questions based on your resume.</p>
+          <div class="loading-steps">
+            <div class="step">
+              <mat-icon>check_circle</mat-icon>
+              <span>Analyzing your resume</span>
+            </div>
+            <div class="step">
+              <mat-icon>psychology</mat-icon>
+              <span>Generating AI questions</span>
+            </div>
+            <div class="step">
+              <mat-icon>connect_without_contact</mat-icon>
+              <span>Establishing connection</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-section" *ngIf="!isLoading && !currentQuestion && interviewStarted">
+    <mat-card class="error-card">
+      <mat-card-content>
+        <div class="error-content">
+          <mat-icon class="error-icon">error_outline</mat-icon>
+          <h3>Connection Issue</h3>
+          <p>We're having trouble connecting to the interview service. Please try again.</p>
+          <div class="error-actions">
+            <button mat-raised-button color="primary" (click)="startInterview()">
+              <mat-icon>refresh</mat-icon>
+              Retry Connection
+            </button>
+            <button mat-button (click)="goBack()">
+              <mat-icon>arrow_back</mat-icon>
+              Go Back
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

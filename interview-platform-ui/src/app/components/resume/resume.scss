@@ -1,0 +1,387 @@
+.resume-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.resume-header {
+  margin-bottom: 30px;
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    
+    .back-button {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header-text {
+      h1 {
+        margin: 0;
+        color: #1a365d;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      
+      .subtitle {
+        margin: 4px 0 0 0;
+        color: #64748b;
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+.upload-card, .resumes-list, .empty-state, .loading-state {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  mat-card-header {
+    padding-bottom: 16px;
+    
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1a365d;
+      font-size: 20px;
+      font-weight: 600;
+      
+      mat-icon {
+        color: #3b82f6;
+      }
+    }
+    
+    mat-card-subtitle {
+      color: #64748b;
+      margin-top: 4px;
+    }
+  }
+}
+
+.upload-area {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: #f8fafc;
+  
+  &.has-file {
+    border-color: #3b82f6;
+    background: #eff6ff;
+  }
+  
+  .upload-content {
+    .upload-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    
+    h3 {
+      margin: 0 0 8px 0;
+      color: #1e293b;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    
+    p {
+      margin: 0 0 20px 0;
+      color: #64748b;
+    }
+  }
+  
+  .file-selected {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    .file-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+      color: #3b82f6;
+    }
+    
+    .file-info {
+      flex: 1;
+      text-align: left;
+      
+      h4 {
+        margin: 0 0 4px 0;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      
+      p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+      }
+    }
+    
+    .remove-file {
+      color: #ef4444;
+    }
+  }
+  
+  .upload-progress {
+    .upload-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #3b82f6;
+      margin-bottom: 16px;
+      animation: pulse 2s infinite;
+    }
+    
+    h3 {
+      margin: 0 0 16px 0;
+      color: #1e293b;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    
+    mat-progress-bar {
+      margin-bottom: 8px;
+      height: 8px;
+      border-radius: 4px;
+    }
+    
+    p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+  }
+}
+
+.upload-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.resume-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: white;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  .resume-icon {
+    mat-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+      color: #3b82f6;
+    }
+  }
+  
+  .resume-info {
+    flex: 1;
+    
+    h4 {
+      margin: 0 0 4px 0;
+      color: #1e293b;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    
+    .upload-date {
+      margin: 0 0 8px 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+    
+    .resume-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        
+        &.processed {
+          color: #10b981;
+        }
+        
+        &.processing {
+          color: #f59e0b;
+          animation: spin 2s linear infinite;
+        }
+      }
+      
+      span {
+        font-size: 14px;
+        color: #64748b;
+      }
+    }
+    
+    .skills-preview {
+      p {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        color: #374151;
+      }
+      
+      .skills-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        
+        .skill-chip {
+          background: #eff6ff;
+          color: #1d4ed8;
+          padding: 4px 8px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 500;
+          
+          &.more {
+            background: #f3f4f6;
+            color: #6b7280;
+          }
+        }
+      }
+    }
+  }
+  
+  .resume-actions {
+    .delete-button {
+      color: #ef4444;
+      
+      &:hover {
+        background: #fef2f2;
+      }
+    }
+  }
+}
+
+.empty-state, .loading-state {
+  text-align: center;
+  
+  mat-card-content {
+    padding: 60px 40px;
+    
+    .empty-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    
+    h3 {
+      margin: 0 0 12px 0;
+      color: #1e293b;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    
+    p {
+      margin: 0 0 24px 0;
+      color: #64748b;
+      font-size: 16px;
+    }
+  }
+}
+
+.loading-state {
+  mat-card-content {
+    padding: 40px;
+    
+    mat-progress-bar {
+      margin-bottom: 16px;
+    }
+    
+    p {
+      margin: 0;
+      color: #64748b;
+    }
+  }
+}
+
+// Animations
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .resume-container {
+    padding: 16px;
+  }
+  
+  .resume-header .header-content {
+    .header-text h1 {
+      font-size: 24px;
+    }
+  }
+  
+  .upload-area {
+    padding: 30px 16px;
+  }
+  
+  .resume-item {
+    flex-direction: column;
+    text-align: center;
+    
+    .resume-info {
+      text-align: center;
+    }
+    
+    .resume-actions {
+      align-self: center;
+    }
+  }
+  
+  .upload-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}

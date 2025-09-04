@@ -1,0 +1,185 @@
+<div class="upgrade-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>Unlock Your Interview Potential</h1>
+      <p class="hero-subtitle">Join thousands of professionals who've landed their dream jobs with InterviewAI Pro</p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>95%</h3>
+          <p>Success Rate</p>
+        </div>
+        <div class="stat">
+          <h3>50K+</h3>
+          <p>Interviews Conducted</p>
+        </div>
+        <div class="stat">
+          <h3>4.9★</h3>
+          <p>User Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing Section -->
+  <div class="pricing-section">
+    <h2>Choose Your Plan</h2>
+
+    <div class="pricing-cards">
+      <!-- Free Plan -->
+      <mat-card class="pricing-card">
+        <mat-card-header>
+          <mat-card-title>Free</mat-card-title>
+          <mat-card-subtitle>Perfect for getting started</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="price">
+            <span class="amount">$0</span>
+            <span class="period">/month</span>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>10 mock interviews per month</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Basic AI feedback</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Resume upload & parsing</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Standard question bank</span>
+            </div>
+          </div>
+
+          <button mat-stroked-button class="plan-button" disabled>
+            Current Plan
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Pro Plan -->
+      <mat-card class="pricing-card pro-card">
+        <div class="popular-badge">Most Popular</div>
+        <mat-card-header>
+          <mat-card-title>Pro</mat-card-title>
+          <mat-card-subtitle>For serious interview preparation</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="price">
+            <span class="amount">$19</span>
+            <span class="period">/month</span>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Unlimited mock interviews</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Advanced AI evaluation</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Detailed progress tracking</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Industry-specific questions</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Audio recording & analysis</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Priority support</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check</mat-icon>
+              <span>Interview scheduling</span>
+            </div>
+          </div>
+
+          <button mat-raised-button color="accent" class="plan-button pro-button" (click)="upgradeToPro()">
+            <mat-icon>star</mat-icon>
+            Upgrade to Pro
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2>Why Choose InterviewAI Pro?</h2>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <mat-icon>all_inclusive</mat-icon>
+        <h3>Unlimited Practice</h3>
+        <p>Take as many mock interviews as you need. No monthly limits, no restrictions.</p>
+      </div>
+
+      <div class="feature-card">
+        <mat-icon>psychology</mat-icon>
+        <h3>Advanced AI Analysis</h3>
+        <p>Get detailed insights into your communication style, technical knowledge, and areas for improvement.</p>
+      </div>
+
+      <div class="feature-card">
+        <mat-icon>trending_up</mat-icon>
+        <h3>Progress Tracking</h3>
+        <p>Monitor your improvement over time with comprehensive analytics and performance metrics.</p>
+      </div>
+
+      <div class="feature-card">
+        <mat-icon>business</mat-icon>
+        <h3>Industry-Specific Questions</h3>
+        <p>Access specialized question banks tailored to your industry and role.</p>
+      </div>
+
+      <div class="feature-card">
+        <mat-icon>record_voice_over</mat-icon>
+        <h3>Audio Analysis</h3>
+        <p>Practice your verbal communication with voice recording and AI-powered speech analysis.</p>
+      </div>
+
+      <div class="feature-card">
+        <mat-icon>support_agent</mat-icon>
+        <h3>Priority Support</h3>
+        <p>Get help when you need it with dedicated customer support and faster response times.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="cta-section">
+    <mat-card class="cta-card">
+      <mat-card-content>
+        <h2>Ready to Ace Your Next Interview?</h2>
+        <p>Join thousands of professionals who've successfully landed their dream jobs</p>
+
+        <div class="cta-actions">
+          <button mat-raised-button color="accent" class="cta-button" (click)="upgradeToPro()">
+            <mat-icon>star</mat-icon>
+            Start Your Pro Journey - $19/month
+          </button>
+          <button mat-button (click)="goBack()">
+            <mat-icon>arrow_back</mat-icon>
+            Back to Dashboard
+          </button>
+        </div>
+
+        <p class="guarantee">30-day money-back guarantee • Cancel anytime</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

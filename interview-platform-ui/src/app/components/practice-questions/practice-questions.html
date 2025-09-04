@@ -1,0 +1,266 @@
+<div class="practice-container">
+  <!-- Header -->
+  <div class="practice-header">
+    <div class="header-content">
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-text">
+        <h1>Practice Questions</h1>
+        <p class="subtitle" *ngIf="!jobInfo">Practice interview questions based on your resume</p>
+        <p class="subtitle" *ngIf="jobInfo">Practice questions for {{jobInfo.title}} at {{jobInfo.company}}</p>
+      </div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-section" *ngIf="hasQuestions()">
+      <div class="progress-info">
+        <span>Progress: {{getAnsweredCount()}}/{{getTotalQuestions()}} questions practiced</span>
+        <button mat-button (click)="resetProgress()" class="reset-button">
+          <mat-icon>refresh</mat-icon>
+          Reset
+        </button>
+      </div>
+      <mat-progress-bar mode="determinate" [value]="practiceProgress"></mat-progress-bar>
+    </div>
+  </div>
+
+  <!-- Setup Flow - No Resume -->
+  <mat-card class="setup-card" *ngIf="needsSetup()">
+    <mat-card-content>
+      <mat-icon class="setup-icon">upload_file</mat-icon>
+      <h3>Upload Your Resume First</h3>
+      <p>To generate personalized practice questions, we need to analyze your resume and skills.</p>
+      <div class="setup-actions">
+        <button mat-raised-button color="primary" (click)="goToResumeUpload()">
+          <mat-icon>cloud_upload</mat-icon>
+          Upload Resume
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Setup Flow - Resume Selection -->
+  <mat-card class="setup-card" *ngIf="needsResumeSelection()">
+    <mat-card-content>
+      <mat-icon class="setup-icon">description</mat-icon>
+      <h3>Select Resume & Add Job Description</h3>
+      <p>Choose a resume and add job description details to generate targeted practice questions.</p>
+
+      <div class="resume-selection" *ngIf="userResumes.length > 0">
+        <h4>Your Resumes:</h4>
+        <div class="resume-list">
+          <div class="resume-item" *ngFor="let resume of userResumes">
+            <div class="resume-info">
+              <mat-icon>description</mat-icon>
+              <span>{{resume.originalFileName}}</span>
+            </div>
+            <button mat-raised-button color="primary" (click)="selectResumeAndContinue(resume.id)">
+              <mat-icon>arrow_forward</mat-icon>
+              Use This Resume
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-actions">
+        <button mat-stroked-button (click)="goToJobDescription()">
+          <mat-icon>work</mat-icon>
+          Skip to Job Description
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading State -->
+  <mat-card class="loading-card" *ngIf="isLoading">
+    <mat-card-content>
+      <div class="loading-content">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <p>Generating practice questions...</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- No Questions State -->
+  <mat-card class="empty-state" *ngIf="!isLoading && !hasQuestions()">
+    <mat-card-content>
+      <mat-icon class="empty-icon">quiz</mat-icon>
+      <h3>No Questions Available</h3>
+      <p>Upload a resume or add a job description to generate practice questions.</p>
+      <div class="empty-actions">
+        <button mat-raised-button color="primary" (click)="addJobDescription()">
+          <mat-icon>work</mat-icon>
+          Add Job Description
+        </button>
+        <button mat-stroked-button routerLink="/resume">
+          <mat-icon>upload_file</mat-icon>
+          Upload Resume
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Questions Content -->
+  <div class="questions-content" *ngIf="!isLoading && hasQuestions()">
+    <!-- Question Tabs -->
+    <mat-card class="questions-card">
+      <mat-tab-group (selectedTabChange)="onTabChange($event.index)" [selectedIndex]="currentTab">
+        <!-- HR Questions Tab -->
+        <mat-tab [label]="'HR Questions (' + hrQuestions.length + ')'">
+          <div class="tab-content" *ngIf="hrQuestions.length > 0">
+            <div class="question-navigation">
+              <div class="question-counter">
+                Question {{getCurrentQuestionIndex() + 1}} of {{getCurrentQuestions().length}}
+              </div>
+              <div class="navigation-buttons">
+                <button mat-icon-button (click)="previousQuestion()" [disabled]="!canGoPrevious()">
+                  <mat-icon>chevron_left</mat-icon>
+                </button>
+                <button mat-icon-button (click)="nextQuestion()" [disabled]="!canGoNext()">
+                  <mat-icon>chevron_right</mat-icon>
+                </button>
+              </div>
+            </div>
+
+            <div class="question-content" *ngIf="getCurrentQuestion()">
+              <div class="question-header">
+                <div class="question-meta">
+                  <mat-chip-set>
+                    <mat-chip [color]="getDifficultyColor(getCurrentQuestion()?.difficulty || '')" selected>
+                      <mat-icon>{{getDifficultyIcon(getCurrentQuestion()?.difficulty || '')}}</mat-icon>
+                      {{getCurrentQuestion()?.difficulty}}
+                    </mat-chip>
+                    <mat-chip *ngIf="getCurrentQuestion()?.category">
+                      {{getCurrentQuestion()?.category}}
+                    </mat-chip>
+                  </mat-chip-set>
+                  <mat-icon class="answered-icon" *ngIf="isQuestionAnswered(getCurrentQuestion()!)" color="primary">
+                    check_circle
+                  </mat-icon>
+                </div>
+              </div>
+
+              <div class="question-text">
+                <h3>{{getCurrentQuestion()?.text}}</h3>
+              </div>
+
+              <div class="question-actions">
+                <button mat-raised-button color="primary" (click)="toggleAnswer()">
+                  <mat-icon>{{showAnswer ? 'visibility_off' : 'visibility'}}</mat-icon>
+                  {{showAnswer ? 'Hide Answer' : 'Show Tips'}}
+                </button>
+                <button mat-stroked-button (click)="markAsAnswered()" [disabled]="isQuestionAnswered(getCurrentQuestion()!)">
+                  <mat-icon>check</mat-icon>
+                  {{isQuestionAnswered(getCurrentQuestion()!) ? 'Practiced' : 'Mark as Practiced'}}
+                </button>
+              </div>
+
+              <div class="answer-section" *ngIf="showAnswer && getCurrentQuestion()?.tips">
+                <h4>Tips for answering:</h4>
+                <ul class="tips-list">
+                  <li *ngFor="let tip of getCurrentQuestion()?.tips">{{tip}}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="empty-tab" *ngIf="hrQuestions.length === 0">
+            <mat-icon>quiz</mat-icon>
+            <p>No HR questions available</p>
+          </div>
+        </mat-tab>
+
+        <!-- Technical Questions Tab -->
+        <mat-tab [label]="'Technical Questions (' + technicalQuestions.length + ')'">
+          <div class="tab-content" *ngIf="technicalQuestions.length > 0">
+            <div class="question-navigation">
+              <div class="question-counter">
+                Question {{getCurrentQuestionIndex() + 1}} of {{getCurrentQuestions().length}}
+              </div>
+              <div class="navigation-buttons">
+                <button mat-icon-button (click)="previousQuestion()" [disabled]="!canGoPrevious()">
+                  <mat-icon>chevron_left</mat-icon>
+                </button>
+                <button mat-icon-button (click)="nextQuestion()" [disabled]="!canGoNext()">
+                  <mat-icon>chevron_right</mat-icon>
+                </button>
+              </div>
+            </div>
+
+            <div class="question-content" *ngIf="getCurrentQuestion()">
+              <div class="question-header">
+                <div class="question-meta">
+                  <mat-chip-set>
+                    <mat-chip [color]="getDifficultyColor(getCurrentQuestion()?.difficulty || '')" selected>
+                      <mat-icon>{{getDifficultyIcon(getCurrentQuestion()?.difficulty || '')}}</mat-icon>
+                      {{getCurrentQuestion()?.difficulty}}
+                    </mat-chip>
+                    <mat-chip *ngIf="getCurrentQuestion()?.category">
+                      {{getCurrentQuestion()?.category}}
+                    </mat-chip>
+                  </mat-chip-set>
+                  <mat-icon class="answered-icon" *ngIf="isQuestionAnswered(getCurrentQuestion()!)" color="primary">
+                    check_circle
+                  </mat-icon>
+                </div>
+              </div>
+
+              <div class="question-text">
+                <h3>{{getCurrentQuestion()?.text}}</h3>
+              </div>
+
+              <div class="question-actions">
+                <button mat-raised-button color="primary" (click)="toggleAnswer()">
+                  <mat-icon>{{showAnswer ? 'visibility_off' : 'visibility'}}</mat-icon>
+                  {{showAnswer ? 'Hide Answer' : 'Show Tips'}}
+                </button>
+                <button mat-stroked-button (click)="markAsAnswered()" [disabled]="isQuestionAnswered(getCurrentQuestion()!)">
+                  <mat-icon>check</mat-icon>
+                  {{isQuestionAnswered(getCurrentQuestion()!) ? 'Practiced' : 'Mark as Practiced'}}
+                </button>
+              </div>
+
+              <div class="answer-section" *ngIf="showAnswer && getCurrentQuestion()?.tips">
+                <h4>Tips for answering:</h4>
+                <ul class="tips-list">
+                  <li *ngFor="let tip of getCurrentQuestion()?.tips">{{tip}}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="empty-tab" *ngIf="technicalQuestions.length === 0">
+            <mat-icon>code</mat-icon>
+            <p>No technical questions available</p>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card>
+
+    <!-- Action Cards -->
+    <div class="action-cards">
+      <mat-card class="action-card">
+        <mat-card-content>
+          <mat-icon>play_arrow</mat-icon>
+          <h3>Ready for Mock Interview?</h3>
+          <p>Start a full mock interview session with AI evaluation</p>
+          <button mat-raised-button color="primary" (click)="startMockInterview()">
+            Start Mock Interview
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="action-card">
+        <mat-card-content>
+          <mat-icon>work</mat-icon>
+          <h3>Add Job Description</h3>
+          <p>Get more targeted questions for a specific role</p>
+          <button mat-stroked-button (click)="addJobDescription()">
+            Add Job Description
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,234 @@
+.upgrade-dialog {
+  padding: 20px;
+  max-width: 600px;
+}
+
+.dialog-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .upgrade-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #ff9800;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .dialog-subtitle {
+    margin: 8px 0 0 0;
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+.current-status {
+  margin-bottom: 30px;
+
+  .status-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fff3e0;
+    border: 1px solid #ff9800;
+    border-radius: 8px;
+    color: #e65100;
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 4px 0 0 0;
+      font-size: 14px;
+    }
+  }
+}
+
+.plans-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+
+  .plan-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &.current-plan {
+      border-color: #ccc;
+      background: #f9f9f9;
+    }
+
+    &.pro-plan {
+      border-color: #ff9800;
+      background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
+      transform: scale(1.05);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff9800;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .plan-header {
+      text-align: center;
+      margin-bottom: 20px;
+
+      h3 {
+        margin: 0;
+        font-size: 20px;
+        color: #333;
+      }
+
+      .price {
+        font-size: 32px;
+        font-weight: 600;
+        color: #ff9800;
+        margin-top: 8px;
+
+        span {
+          font-size: 16px;
+          color: #666;
+        }
+      }
+    }
+
+    .plan-features {
+      .feature {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+        }
+
+        &:not(.limited) mat-icon {
+          color: #4caf50;
+        }
+
+        &.limited mat-icon {
+          color: #f44336;
+        }
+
+        span {
+          font-size: 14px;
+          color: #333;
+        }
+      }
+    }
+  }
+}
+
+.benefits-section {
+  margin-bottom: 30px;
+
+  h4 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 18px;
+  }
+
+  .benefits-grid {
+    display: grid;
+    gap: 16px;
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+
+      mat-icon {
+        color: #667eea;
+        margin-top: 4px;
+      }
+
+      h5 {
+        margin: 0 0 4px 0;
+        color: #333;
+        font-size: 16px;
+      }
+
+      p {
+        margin: 0;
+        color: #666;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+    }
+  }
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 0 0;
+
+  .upgrade-button {
+    flex: 1;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+    border-radius: 8px;
+
+    &:hover {
+      background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .plans-comparison {
+    grid-template-columns: 1fr;
+
+    .pro-plan {
+      transform: none;
+    }
+  }
+
+  .dialog-actions {
+    flex-direction: column;
+
+    .upgrade-button {
+      order: -1;
+    }
+  }
+}
